@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvador Alba, desarrollador full stack en Monterrey</title>
+<meta name="description" content="Desarrollador full stack en Monterrey. Cuatro años con C#, .NET y React, del sector financiero al software fiscal. Lidero el desarrollo en D&amp;C Solutions.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Salvador Alba, desarrollador full stack en Monterrey">
+<meta property="og:description" content="Desarrollador full stack en Monterrey. Cuatro años con C#, .NET y React, del sector financiero al software fiscal. Lidero el desarrollo en D&amp;C Solutions.">
+<meta name="theme-color" content="#0012ac" media="(prefers-color-scheme: dark)" data-noche>
+<meta name="theme-color" content="#bceaff">
+<link rel="icon" href="img/sa.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  const oscuro = matchMedia('(prefers-color-scheme: dark)');
+  const hayNoche = CSS.supports('color', 'light-dark(#000, #fff)');
+  const horaDelSistema = () => hayNoche && oscuro.matches ? 'noche' : 'dia';
+
+  function recordado(clave) {
+    try { return localStorage.getItem(clave); } catch { return null; }
+  }
+
+  // La media de lo marcado con data-noche sigue al sistema. Para que siga a la hora elegida se
+  // cambia por una que siempre se cumple, (min-width: 0), o una que nunca, (max-width: 0).
+  function deNoche(si, donde = document) {
+    for (const el of donde.querySelectorAll('[data-noche]')) {
+      el.media = el.media.replace(/\(prefers-color-scheme: dark\)|\((min|max)-width: 0\)/, si ? '(min-width: 0)' : '(max-width: 0)');
+    }
+  }
+
+  function ponerHora(hora) {
+    document.documentElement.dataset.hora = hora;
+    deNoche(hora === 'noche');
+  }
+
+  ponerHora(recordado('hora') || horaDelSistema());
+</script>
+<link rel="stylesheet" href="estilo.css">
+<script src="sitio.js" defer></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="encabezado reticula">
+  <a class="marca" href="#inicio" aria-label="Salvador Alba, inicio"><svg viewBox="0 0 115 46" width="115" height="46" aria-hidden="true"><path d="M0 45l9-11h31l5-6H23q-10 0-3-9L30 6q4-5 11-5h32l-9 11H40l-5 6h22q8 0 6 6L81 1h4l30 44h-14L83 19 71 32l-9-7-10 13q-5 7-12 7z"/></svg></a>
+  <nav class="secciones" aria-label="Secciones">
+    <a href="#experiencia">Experiencia</a>
+    <a href="#proyectos">Proyectos<span class="solo-ancho"> personales</span></a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<section class="portada reticula" id="inicio" aria-labelledby="nombre">
+  <!-- el sol, o la luna, tapa la "o"; el texto sigue completo debajo -->
+  <div class="nombre titular">
+    <h1 id="nombre">Salvad<span class="letra-o">o</span>r Alba</h1>
+    <!-- los rayos llegan apenas a la orilla: más largos, Chrome los dibuja con dientes -->
+    <svg class="rayos" aria-hidden="true" viewBox="-50 -50 100 100">
+      <path d="M0 0L437 109L423 154zM0 0L377 245L364 265zM0 0L289 345L218 394zM0 0L124 433L94 440z
+               M0 0L-55 447L-132 430zM0 0L-232 386L-252 373zM0 0L-424 381L-478 310zM0 0L-425 147L-435 116z"/>
+    </svg>
+    <!-- El cielo es del 21 de diciembre desde la Macro, con las estrellas del Bright Star Catalogue de Yale.-->
+    <div class="estrellas" aria-hidden="true">
+      <div class="de-escritorio">
+        <i class="mag0" style="--x: 724; --y: -28"></i>
+
+        <i class="mag2" style="--x: 119; --y: 86"></i>
+        <i class="mag2" style="--x: 125; --y: 179"></i>
+        <i class="mag2" style="--x: 101; --y: -7"></i>
+        <i class="mag3" style="--x: 409; --y: 218"></i>
+        <i class="mag3" style="--x: 292; --y: -59"></i>
+
+        <i class="mag4" style="--x: 2698; --y: 152"></i>
+        <i class="mag4" style="--x: 617; --y: -25"></i>
+        <i class="mag4" style="--x: 181; --y: 167"></i>
+        <i class="mag4" style="--x: 2659; --y: 231"></i>
+        <i class="mag4" style="--x: 620; --y: 102"></i>
+        <i class="mag4" style="--x: 1018; --y: 107"></i>
+        <i class="mag4" style="--x: 962; --y: 58"></i>
+
+        <i class="mag5" style="--x: 2339; --y: 173"></i>
+        <i class="mag5" style="--x: 345; --y: 184"></i>
+        <i class="mag5" style="--x: 522; --y: 207"></i>
+        <i class="mag5" style="--x: 168; --y: -18"></i>
+        <i class="mag5" style="--x: 460; --y: 311"></i>
+        <i class="mag5" style="--x: 1539; --y: 179"></i>
+        <i class="mag5" style="--x: 75; --y: 155"></i>
+        <i class="mag5" style="--x: 924; --y: 187"></i>
+        <i class="mag5" style="--x: 139; --y: 43"></i>
+        <i class="mag5" style="--x: 379; --y: 511"></i>
+        <i class="mag5" style="--x: 58; --y: 648"></i>
+        <i class="mag6" style="--x: 762; --y: 198"></i>
+        <i class="mag6" style="--x: 312; --y: 49"></i>
+      </div>
+      <div class="de-celular">
+        <i style="--x: 2390; --y: 144" class="mag3"></i>
+        <i style="--x: 1625; --y: -56" class="mag4"></i>
+        <i style="--x: 1555; --y: -76" class="mag4"></i>
+        <i style="--x: 1254; --y: -84" class="mag5"></i>
+        <i style="--x: 1470; --y: 168" class="mag6"></i>
+        <i style="--x: 1640; --y: 150" class="mag6"></i>
+        <i style="--x: 2464; --y: 248" class="mag6"></i>
+        <i style="--x: 2279; --y: 148" class="mag6"></i>
+      </div>
+    </div>
+    <button type="button" class="hora" hidden>
+      <svg class="de-dia" role="img" viewBox="0 0 100 100">
+        <title>Que anochezca</title>
+        <circle cx="50" cy="50" r="50"/><circle class="aro" cx="50" cy="50" r="41"/>
+      </svg>
+      <!-- casi llena, con la sombra abajo a la izquierda, como sale por el oriente al atardecer -->
+      <svg class="de-noche" viewBox="0 0 100 100" role="img"><title>Que amanezca</title><circle cx="50" cy="50" r="50"/><path class="sombra" d="M50-2A52 52 0 0 1 50 102A41 52 0 0 0 50-2z" transform="rotate(115 50 50)"/><circle class="aro" cx="50" cy="50" r="41"/></svg>
+    </button>
+  </div>
+
+  <div class="quien">
+    <p class="frase">Desarrollador full stack en Monterrey. Cuatro años con C#, .NET y React, primero en el sector financiero y ahora en software fiscal.</p>
+    <p>En HAPPY.inc lideré a tres desarrolladores en un sistema de gestión de talento de alcance nacional para Préstamo Feliz.</p>
+  </div>
+
+  <p class="directo"><a href="mailto:sagel.alba@gmail.com">sagel.alba@gmail.com</a></p>
+
+  <dl class="ficha">
+    <div><dt>Puesto actual</dt><dd>Líder de Desarrollo Fullstack en D&amp;C Solutions, desde julio de 2026</dd></div>
+    <div><dt>Trabajo con</dt><dd>C# y .NET, SQL Server y PostgreSQL, React y TypeScript</dd></div>
+    <div><dt>Inglés</dt><dd>C1</dd></div>
+  </dl>
+
+  <figure class="cerro">
+    <div class="monte">
+      <picture class="cerro-foto">
+        <source data-noche media="(prefers-color-scheme: dark) and (max-width: 599px)" srcset="img/cerro-noche-celular.webp" width="1400" height="884">
+        <source data-noche media="(prefers-color-scheme: dark)" srcset="img/cerro-noche-1440.webp 1440w, img/cerro-noche-2880.webp 2880w" sizes="100vw" width="2880" height="884">
+        <source media="(max-width: 599px)" srcset="img/cerro-celular.webp" width="1400" height="884">
+        <img src="img/cerro-1440.webp" srcset="img/cerro-1440.webp 1440w, img/cerro-2880.webp 2880w" sizes="100vw"
+             width="2880" height="884" fetchpriority="high" aria-describedby="credito"
+             alt="El Cerro de la Silla recortado sobre un cielo plano, con Monterrey al pie.">
+      </picture>
+      <script>
+        // otra vez, porque en el <head> la foto no existía todavía
+        ponerHora(document.documentElement.dataset.hora);
+      </script>
+      <template>
+        <picture class="ciudad-apagada">
+          <source media="(max-width: 599px)" srcset="img/ciudad-apagada-celular.webp">
+          <img srcset="img/ciudad-apagada-1440.webp 1440w, img/ciudad-apagada-2880.webp 2880w" sizes="100vw" alt="">
+        </picture>
+      </template>
+    </div>
+    <ol class="picos" aria-label="Picos del cerro, de izquierda a derecha">
+      <li style="--cima-x: 1204; --cima-y: 120; --renglon: 0">Pico Antena</li>
+      <li style="--cima-x: 1791; --cima-y: 92; --renglon: 2">Pico Norte <small>1,820 m</small></li>
+      <li style="--cima-x: 1938; --cima-y: 120; --renglon: 1">Pico Sur</li>
+      <li style="--cima-x: 2137; --cima-y: 172; --renglon: 0">La Virgen</li>
+    </ol>
+  </figure>
+
+  <div class="suelo reticula">
+    <p class="entrada">Hago frontend y backend, y si me dan a escoger me inclino un poco por el backend. He hecho un dashboard de riesgo y un sistema de gestión de talento para una financiera, el sitio de un banco y, ahora, auditoría fiscal y facturación electrónica. Tengo experiencia migrando a .NET sistemas escritos en Visual Basic.</p>
+    <p class="suelo-aparte">Fuera del trabajo salgo de hike a los cerros de Nuevo León, leo y juego videojuegos. De la lectura salió QuijoTTY, mi lector de libros para la terminal.</p>
+  </div>
+</section>
+
+<section class="banda reticula" id="experiencia" aria-labelledby="t-experiencia">
+  <h2 class="titular titulo-mayor" id="t-experiencia">Experiencia</h2>
+
+  <fieldset class="vista">
+    <legend class="oculto">Qué columna ver</legend>
+    <label><input class="oculto" type="radio" name="vista" id="vista-resolvi" checked><span class="boton">Qué resolví</span></label>
+    <label><input class="oculto" type="radio" name="vista" id="vista-hecho"><span class="boton">Con qué lo hice</span></label>
+  </fieldset>
+
+  <article class="puesto">
+    <header class="empresa reticula">
+      <h3 class="empresa-logo empresa-logo-alto"><a href="https://dcsol.com.mx/"><img src="img/dc-solutions.webp" alt="D&amp;C Solutions" width="746" height="144" loading="lazy"></a></h3>
+      <p class="empresa-puesto"><strong>Líder de Desarrollo Fullstack.</strong> Monterrey, N.L., presencial.</p>
+      <p class="empresa-periodo"><span class="etiqueta">Periodo</span> julio de 2026 a la fecha</p>
+    </header>
+
+    <p class="entrada">Lidero la migración de aplicaciones en Visual Basic a .NET y desarrollo herramientas internas de facturación. Van dos sistemas, y también monté el entorno en el que el equipo trabaja con agentes de código.</p>
+
+    <table class="sistemas" role="table">
+      <caption class="oculto">Sistemas en los que he trabajado, por empresa: D&amp;C Solutions</caption>
+      <thead class="oculto" role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Sistema</th>
+          <th scope="col" role="columnheader" class="col-resolvi">Qué resolví</th>
+          <th scope="col" role="columnheader" class="col-hecho">Con qué lo hice</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th scope="row" role="rowheader">Auditoría fiscal y de seguridad social, de VB.NET a .NET y React</th>
+          <td role="cell" class="col-resolvi">Tuve a mi cargo el proceso que concilia archivos oficiales contra la nómina del cliente, y saqué sus reglas de cálculo leyendo el código original en VB.NET. Construí el parser que lleva la nómina de cada cliente a un formato común, con la regla de no generar falsos positivos.</td>
+          <td role="cell" class="col-hecho">React 19, TypeScript y Electron. ASP.NET Core Web API con EF Core sobre PostgreSQL 18. Pruebas con Vitest, Testing Library y Playwright, y de integración contra PostgreSQL en contenedores. Despliegue en Azure.</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Consulta de CFDI para el área de Facturación</th>
+          <td role="cell" class="col-resolvi">Sirve para que Facturación consulte los CFDI por cliente sin abrir los XML uno por uno. Diseñé la arquitectura en capas e implementé las plantillas de reporte, que mapean campos del CFDI a columnas y exportan a Excel.</td>
+          <td role="cell" class="col-hecho">.NET 10, ASP.NET Core MVC, EF Core, SQL Server y ClosedXML. Pruebas con xUnit y Playwright. Se despliega en IIS.</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Entorno de trabajo del equipo con agentes de código</th>
+          <td role="cell" class="col-resolvi">Monté el entorno con el que trabaja el equipo: reglas, roles y skills compartidos, y un flujo de issue, rama y pull request que pasa por las etapas deploy, qa y main.</td>
+          <td role="cell" class="col-hecho">Claude Code y Codex, scripts en PowerShell, GitHub.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="puesto">
+    <header class="empresa reticula">
+      <h3 class="empresa-logo"><a href="https://www.linkedin.com/company/hihappyinc/"><img src="img/happy-inc.webp" alt="HAPPY.inc" width="614" height="96" loading="lazy"></a></h3>
+      <p class="empresa-puesto"><strong>Desarrollador Full Stack Jr.</strong> San Pedro Garza García, N.L., remoto.</p>
+      <p class="empresa-periodo"><span class="etiqueta">Periodo</span> septiembre de 2022 a marzo de 2026</p>
+    </header>
+
+    <p class="entrada">Tres años y medio en una empresa del sector financiero, haciendo herramientas internas para distintas áreas y el sitio público de un banco, en su versión anterior y en la del rebranding. Todo se desplegaba on-premises en IIS, desde pipelines de GitLab o Bitbucket.</p>
+
+    <table class="sistemas" role="table">
+      <caption class="oculto">Sistemas en los que he trabajado, por empresa: HAPPY.inc</caption>
+      <thead class="oculto" role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Sistema</th>
+          <th scope="col" role="columnheader" class="col-resolvi">Qué resolví</th>
+          <th scope="col" role="columnheader" class="col-hecho">Con qué lo hice</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th scope="row" role="rowheader">Herramientas de gestión de talento para Préstamo Feliz</th>
+          <td role="cell" class="col-resolvi">Lideré a un equipo de tres desarrolladores. El organigrama tenía que crecer sin límite de niveles, así que lo modelé con tablas que se referencian a sí mismas. La asignación de tareas de padres a hijos la resolví con recursión en los endpoints.</td>
+          <td role="cell" class="col-hecho">.NET 6, ASP.NET Core MVC con vistas Razor, EF Core, SQL Server, jQuery y Chart.js. On-premises en IIS.</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Dashboard de análisis de cartera para el área de Riesgos</th>
+          <td role="cell" class="col-resolvi">Construí la API y las gráficas del dashboard con el que Riesgos analiza su cartera. Mide la rentabilidad de cada cliente y separa la cartera en mora de la que va al corriente, para decidir a quién ampliarle el crédito y a quién ajustarle el cobro. Como los reportes cambiaban, desarrollé un motor de tablas dinámicas con el que cada uno define sus columnas sin modificar el esquema.</td>
+          <td role="cell" class="col-hecho">.NET 8 (ASP.NET Core Web API) y React con Recharts. SQL Server con columnas JSON, OPENJSON y stored procedures. On-premises en IIS.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="puesto-aparte">También desarrollé el tablero tipo kanban de una herramienta interna de tareas y la conecté por webhooks al GitLab interno y al sistema de tickets de DevOps. Y migré el sitio del banco de WordPress a Next.js, con un backend en .NET para el panel donde se edita el contenido.</p>
+  </article>
+</section>
+
+<section class="banda banda-tinta reticula" id="proyectos" aria-labelledby="t-proyectos">
+  <h2 class="titular titulo-menor" id="t-proyectos">Proyectos personales</h2>
+  <p class="entrada">Por ahora es uno.</p>
+
+  <article class="proyecto">
+    <header class="proyecto-cabeza">
+      <h3 class="titular titulo-mayor">QuijoTTY</h3>
+      <p class="estado etiqueta">Lector de EPUB para la terminal. En desarrollo.</p>
+    </header>
+
+    <figure class="captura" style="--columna-x: 98; --columna-ancho: 664">
+      <div class="captura-marco" tabindex="0" role="region" aria-labelledby="pie-captura">
+        <div class="captura-columna">
+          <img src="img/quijotty-1.webp" width="872" height="582" loading="lazy"
+               alt="QuijoTTY abierto en una terminal de fondo negro. Arriba va el título del libro, Noches blancas; debajo, el encabezado “Primera noche” y el comienzo del capítulo en una columna de texto claro. El último renglón muestra el avance, 7/16 y 7%, y la tecla q para salir.">
+          <template>
+            <img src="img/quijotty-2.webp" width="872" height="582" loading="lazy" alt="La página siguiente, un solo bloque de texto: el narrador habla de un viejito con el que se cruza a diario y de las casas que conoce. El avance marca 15%.">
+            <img src="img/quijotty-3.webp" width="872" height="582" loading="lazy" alt="Tercera página, con tres párrafos separados por renglones en blanco: el narrador busca en su cuarto la causa de su inquietud. El avance marca 22%.">
+            <img src="img/quijotty-4.webp" width="872" height="582" loading="lazy" alt="Cuarta página, otra vez un solo bloque: la gente de San Petersburgo se va a sus casas de campo con los muebles en carretas. El avance marca 30%.">
+            <img src="img/quijotty-5.webp" width="872" height="582" loading="lazy" alt="Quinta página: el narrador sale caminando de la ciudad y llega al campo. Abajo asoma el primer renglón de otro párrafo. El avance marca 36%.">
+            <img src="img/quijotty-6.webp" width="872" height="582" loading="lazy" alt="Sexta página: un párrafo largo compara la primavera de San Petersburgo con una muchacha, y al final empieza el regreso del narrador a la ciudad. El avance marca 43%.">
+          </template>
+        </div>
+      </div>
+      <div class="paginas" hidden>
+        <button class="boton" type="button" aria-label="Página anterior">Anterior</button>
+        <button class="boton" type="button" aria-label="Página siguiente">Siguiente</button>
+        <output class="etiqueta"></output>
+        <p class="con-teclas">También con las flechas, como en la terminal.</p>
+      </div>
+      <figcaption id="pie-captura">QuijoTTY en mi terminal, en la primera noche de <cite>Noches blancas</cite>, de Dostoyevski. El renglón de abajo lleva el avance de la lectura.</figcaption>
+    </figure>
+
+    <div class="texto">
+      <p>Me gusta leer, así que estoy haciendo un lector de libros que corre dentro de la terminal. QuijoTTY abre archivos EPUB 2 y 3, está escrito en Go, funciona en Windows y Linux y es software libre, con licencia Apache-2.0.</p>
+      <p>Si cierras un libro y lo vuelves a abrir, regresa a la misma frase. Si cambias el tamaño de la ventana, tampoco pierdes el lugar.</p>
+      <p>Trata cada libro como entrada no confiable. Tiene límites de tamaño y de profundidad, y un segundo lector, más tolerante, que muestra los capítulos con marcado dañado hasta donde se pueden leer y avisa cuando puede faltar texto.</p>
+      <p>Implementé sus pipelines de CI/CD. La integración continua corre en GitHub Actions para Windows y Linux, con más de 900 pruebas automáticas, pruebas de extremo a extremo en terminales reales, race detector y fuzzing. Depende de cinco paquetes externos, todos con versión fija y verificados en cada ejecución.</p>
+    </div>
+  </article>
+</section>
+
+<section class="banda reticula" id="habilidades" aria-labelledby="t-habilidades">
+  <h2 class="titular titulo-mayor" id="t-habilidades">Habilidades</h2>
+  <p class="entrada">Aquí solo está lo que he usado en un proyecto, del trabajo o mío.</p>
+
+  <ul class="estelares titular" aria-label="Mi stack principal">
+    <li>C# y .NET</li>
+    <li>SQL Server y PostgreSQL</li>
+    <li>React y TypeScript</li>
+  </ul>
+
+  <dl class="ficha ficha-doble">
+    <div>
+      <dt>Backend</dt>
+      <dd>C# y .NET, desde .NET Framework 4.x hasta .NET 10. ASP.NET Core Web API y MVC, Entity Framework Core, APIs REST, JWT con permisos por rol, webhooks y servicios de Windows.</dd>
+    </div>
+    <div><dt>Bases de datos</dt><dd>SQL Server (stored procedures, columnas JSON con OPENJSON, modelos jerárquicos) y PostgreSQL.</dd></div>
+    <div>
+      <dt>Frontend</dt>
+      <dd>React, hasta la versión 19, con TypeScript, Next.js, Tailwind CSS y TanStack Query, Table y Virtual. Gráficas con Recharts y Chart.js. También lo anterior: vistas Razor, jQuery y Bootstrap.</dd>
+    </div>
+    <div><dt>Escritorio</dt><dd>Electron.</dd></div>
+    <div><dt>Go</dt><dd>Aplicaciones de terminal multiplataforma. Es el lenguaje de QuijoTTY.</dd></div>
+    <div><dt>Pruebas</dt><dd>xUnit, Vitest, Testing Library, Playwright y Testcontainers, que es para lo que he usado Docker.</dd></div>
+    <div><dt>Despliegue</dt><dd>IIS on-premises, Azure, pipelines de GitLab y Bitbucket, GitHub.</dd></div>
+    <div><dt>Código legado</dt><dd>Migración de sistemas en Visual Basic y VB.NET a .NET.</dd></div>
+    <div><dt>Agentes de IA</dt><dd>Claude Code, OpenAI Codex, Cursor y GitHub Copilot, también en flujos con varios agentes.</dd></div>
+    <div><dt>Idiomas</dt><dd>Español, nativo. Inglés, C1.</dd></div>
+  </dl>
+</section>
+
+<section class="banda banda-seguida certificaciones reticula" id="certificaciones" aria-labelledby="t-certificaciones">
+  <h2 class="titular titulo-menor" id="t-certificaciones">Certificaciones y cursos</h2>
+  <ul class="constancias">
+    <li>
+      <h3>Microsoft Certified: Azure Fundamentals</h3>
+      <p class="estado etiqueta">Microsoft, 15 de diciembre de 2026</p>
+      <p><a href="https://learn.microsoft.com/api/credentials/share/en-us/sagel/65B300259CCC0BAE?sharingId=875CFD9100792099" target="_blank" aria-label="Verificar la certificación Azure Fundamentals en Microsoft Learn (se abre en otra pestaña)">Verificar en Microsoft Learn</a></p>
+    </li>
+    <li>
+      <h3>Taller de GeneXus</h3>
+      <p class="estado etiqueta">GeneXus, octubre de 2025</p>
+    </li>
+  </ul>
+
+  <div class="anteriores">
+    <p>De 2021, antes de mi primer puesto como desarrollador:</p>
+    <ul>
+      <li>The Complete Web Development Bootcamp, de London App Brewery en Udemy (julio de 2021)</li>
+      <li>Learn to Think Like a Programmer Using Python, de Willow Bits (julio de 2021)</li>
+      <li>AI For Everyone, de DeepLearning.AI (noviembre de 2021)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda banda-tinta contacto reticula" id="contacto" aria-labelledby="t-contacto">
+  <h2 class="titular titulo-menor" id="t-contacto">Contacto</h2>
+
+  <p class="entrada">Si tienes alguna idea de proyecto o vacante disponible, escríbeme por correo o <a href="https://www.linkedin.com/in/salvador-alba">LinkedIn</a>.</p>
+  <a class="correo titular" href="mailto:sagel.alba@gmail.com">sagel.alba@gmail.com</a>
+</section>
+
+</main>
+
+<footer class="pie banda-tinta reticula">
+  <p class="pie-firma"><strong>Salvador Alba</strong><br>San Nicolás de los Garza, N.L.</p>
+
+  <ul class="perfiles" aria-label="Mis perfiles">
+    <li>
+      <a href="https://github.com/SageLDev" target="_blank" title="GitHub" aria-label="GitHub de Salvador Alba (se abre en otra pestaña)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/in/salvador-alba" target="_blank" title="LinkedIn" aria-label="LinkedIn de Salvador Alba (se abre en otra pestaña)">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M0,4.00989318 C0,1.79529033 1.79405245,0 4.00989318,0 L43.9901068,0 C46.2047097,0 48,1.79405245 48,4.00989318 L48,43.9901068 C48,46.2047097 46.2059475,48 43.9901068,48 L4.00989318,48 C1.79529033,48 0,46.2059475 0,43.9901068 L0,4.00989318 Z M19,18.3 L25.5,18.3 L25.5,21.566 C26.437,19.688 28.838,18 32.445,18 C39.359,18 41,21.738 41,28.597 L41,41.3 L34,41.3 L34,30.159 C34,26.253 33.063,24.05 30.68,24.05 C27.375,24.05 26,26.425 26,30.159 L26,41.3 L19,41.3 L19,18.3 Z M7,41 L14,41 L14,18 L7,18 L7,41 Z M15,10.5 C15,12.985 12.985,15 10.5,15 C8.015,15 6,12.985 6,10.5 C6,8.015 8.015,6 10.5,6 C12.985,6 15,8.015 15,10.5 Z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.goodreads.com/user/show/199398906-sagel" target="_blank" title="Goodreads" aria-label="Goodreads de Salvador Alba (se abre en otra pestaña)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.346.026c.422-.083.859.037 1.179.325.346.284.55.705.557 1.153-.023.457-.247.88-.612 1.156l-2.182 1.748a.601.601 0 0 0-.255.43.52.52 0 0 0 .11.424 5.886 5.886 0 0 1 .832 6.58c-1.394 2.79-4.503 3.99-7.501 2.927a.792.792 0 0 0-.499-.01c-.224.07-.303.18-.453.383l-.014.02-.941 1.254s-.792.985.457.935c3.027-.119 3.817-.119 5.439-.01 2.641.18 3.806 1.903 3.806 3.275 0 1.623-1.036 3.383-3.809 3.383a117.46 117.46 0 0 0-5.517-.03c-.31.005-.597.013-.835.02-.228.006-.41.011-.52.011-.712 0-1.648-.186-1.66-1.068-.008-.729.624-1.12 1.11-1.172.43-.045.815.007 1.24.064.252.034.518.07.815.088.185.011.366.025.552.038.53.038 1.102.08 1.926.087.427.005.759.01 1.025.015.695.012.941.016 1.28-.015 1.248-.112 1.832-.61 1.832-1.376 0-.805-.584-1.264-1.698-1.414-1.564-.213-2.33-.163-3.72-.074a87.66 87.66 0 0 1-1.669.095c-.608.029-2.449.026-2.682-1.492-.053-.416-.073-1.116.807-2.325l.75-1.003c.36-.49.582-.898.053-1.559 0 0-.39-.468-.52-.638-1.215-1.587-1.512-4.08-.448-6.114 1.577-3.011 5.4-4.26 8.37-2.581.253.143.438.203.655.163.201-.032.27-.167.363-.344.02-.04.042-.082.067-.126.004-.01.241-.465.535-1.028l.734-1.41a1.493 1.493 0 0 1 1.041-.785ZM9.193 13.243c1.854.903 3.912.208 5.254-2.47 1.352-2.699.827-5.11-1.041-6.023C10.918 3.537 8.81 5.831 8.017 7.41c-1.355 2.698-.717 4.886 1.147 5.818Z"/></svg>
+      </a>
+    </li>
+  </ul>
+  <p class="pie-credito" id="credito">Cerro de la Silla, Monterrey. Foto: <a href="https://commons.wikimedia.org/wiki/File:View_of_Monterrey_(2015).jpg">“View of Monterrey (2015)”</a>, de Rick González, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, editada.</p>
+</footer>
+</body>
+</html>

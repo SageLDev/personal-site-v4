@@ -1,0 +1,838 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("fuentes/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Respaldo de los titulares mientras llega Archivo, o si no llega. Arial en negrita es
+   más ancha que Archivo estrecha: a su tamaño, el nombre y el correo se saldrían del
+   renglón en celular. Se reduce lo justo para que quepan en el ancho más estrecho. */
+@font-face {
+  font-family: "Arial reducida";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 100 900;
+  size-adjust: 62%;
+}
+
+:root {
+  --cielo: #bceaff;
+  --tinta: #0012ac;
+  --blanco: #fff;
+  --sobre-tinta: var(--blanco);
+
+  /* el cerro y lo que sale de él: el suelo, las franjas y el cierre */
+  --monte: var(--tinta);
+  --sobre-monte: var(--blanco);
+
+  /* cuerpos: razón 1.25 desde 1rem */
+  --t-1: 0.8rem;
+  --t0: 1rem;
+  --t1: 1.25rem;
+  --t2: 1.563rem;
+  --t3: 1.953rem;
+  --t4: 2.441rem;
+  --t5: 3.052rem;
+  --t6: 3.815rem;
+  --t7: 4.768rem;
+
+  /* espacios: --eN mide N medios rem */
+  --e1: 0.5rem;
+  --e2: 1rem;
+  --e3: 1.5rem;
+  --e4: 2rem;
+  --e6: 3rem;
+  --e8: 4rem;
+  --e12: 6rem;
+
+  /* grosor de los filetes, que también es el de subrayados y contornos */
+  --filete: 1px;
+  --filete-doble: 2px;
+
+  --interlinea-cartel: 0.8;
+  --interlinea-corta: 1.25;
+  --interlinea-texto: 1.5;
+
+  --cerrado: -0.02em;
+  --abierto: 0.06em;
+  --subrayado: 0.2em;
+
+  /* retícula: 4, 8 o 12 columnas */
+  --columnas: 4;
+  --margen: var(--e2);
+  --canal: var(--e2);
+
+  /* Los titulares usan el eje de ancho de Archivo: estrecho en celular, normal en escritorio.
+     El nombre y el correo llenan el renglón de margen a margen; para eso hace falta lo que
+     mide su tinta con ese ancho de letra (-tinta) y el hueco que deja la primera letra a su
+     izquierda (-sangria), los dos en em. Si cambia el texto o la fuente, se vuelven a medir. */
+  --ancho: 62.5%;
+  --nombre-tinta: 4.673;
+  --nombre-sangria: 0.02;
+  --correo-tinta: 7.705;
+  --correo-sangria: 0.015;
+
+  /* alto del menú cuando se queda arriba */
+  --barra: 2.7rem;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --columnas: 8;
+    --barra: 3.5rem;
+    --margen: var(--e4);
+    --canal: var(--e3);
+    --ancho: 87.5%;
+    --nombre-tinta: 6.291;
+    --nombre-sangria: 0.035;
+    --correo-tinta: 10.413;
+    --correo-sangria: 0.025;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --columnas: 12;
+    --margen: var(--e6);
+    --ancho: 100%;
+    --nombre-tinta: 7.093;
+    --nombre-sangria: 0.04;
+    --correo-tinta: 11.771;
+    --correo-sangria: 0.03;
+  }
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --cielo: light-dark(#bceaff, #0012ac);
+    --tinta: light-dark(#0012ac, #bceaff);
+    --sobre-tinta: light-dark(#fff, #0012ac);
+    --monte: light-dark(#0012ac, #000428);
+    --sobre-monte: light-dark(#fff, #bceaff);
+  }
+  [data-hora="dia"] { color-scheme: light; }
+  [data-hora="noche"] { color-scheme: dark; }
+}
+
+/* Un disco es más ancho que la "o" estrecha: donde puede haberlo se le abre lugar a los lados
+   (-aire) y el nombre se vuelve a medir. --o-x y --o-y son el centro de la "o". */
+:root {
+  --o-x: 2.512em;
+  --o-y: 0.4685em;
+  --o-aire: 0;
+}
+@media (min-width: 600px) { :root { --o-x: 3.384em; } }
+@media (min-width: 1000px) {
+  :root { --o-x: 3.824em; }
+}
+@supports (color: light-dark(#000, #fff)) {
+  @media screen and (scripting: enabled) and (max-width: 599px) {
+    :root { --nombre-tinta: 4.893; --o-x: 2.622em; --o-aire: 0.11em; }
+  }
+  @media screen and (scripting: enabled) and (min-width: 600px) and (max-width: 999px) {
+    :root { --nombre-tinta: 6.351; --o-x: 3.414em; --o-aire: 0.03em; }
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* El body es contenedor para que el nombre y el correo se midan con 100cqi: 100vw cuenta
+   también la barra de desplazamiento y los sacaría del margen. Al ser contenedor su fondo
+   ya no pasa al lienzo, así que el cielo va en html. */
+html { background: var(--cielo); scroll-padding-top: var(--barra); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  container-type: inline-size;
+  color: var(--tinta);
+  font: 400 var(--t0) / var(--interlinea-texto) "Archivo", Arial, sans-serif;
+}
+
+h1, h2, h3, p, dl, dd, ol, ul, figure, table { margin: 0; }
+h3 { font-size: inherit; }
+ol, ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+th, td { padding: 0; font-weight: inherit; text-align: start; vertical-align: top; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+a { color: inherit; text-decoration-thickness: var(--filete); text-underline-offset: var(--subrayado); }
+a:hover { text-decoration-thickness: var(--filete-doble); }
+:focus-visible { outline: var(--filete-doble) solid currentColor; outline-offset: 3px; }
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.salto {
+  position: absolute;
+  top: 0;
+  left: var(--margen);
+  z-index: 4;
+  padding: 0.5rem 1rem;
+  background: var(--tinta);
+  color: var(--sobre-tinta);
+  translate: 0 -100%;
+}
+.salto:focus { translate: 0; }
+
+.reticula {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+  column-gap: var(--canal);
+  padding-inline: var(--margen);
+}
+
+.titular {
+  font-family: "Archivo", "Arial reducida", sans-serif;
+  font-weight: 900;
+  font-stretch: var(--ancho);
+  line-height: 1;
+  letter-spacing: var(--cerrado);
+}
+
+/* la letra de los picos, y de todo lo que es dato */
+.etiqueta,
+.ficha dt,
+.picos li,
+.boton {
+  font-size: var(--t-1);
+  font-weight: 600;
+  line-height: var(--interlinea-corta);
+  letter-spacing: var(--abierto);
+  text-transform: uppercase;
+}
+
+.boton { display: block; padding: 0.5rem 1rem; border: var(--filete) solid; }
+.boton[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+
+.estado {
+  display: block;
+  padding-inline-start: var(--e1);
+  border-inline-start: var(--filete) solid currentColor;
+}
+
+.entrada { font-size: var(--t1); font-weight: 500; line-height: var(--interlinea-corta); }
+
+@media (min-width: 1000px) {
+  .entrada { font-size: var(--t2); }
+}
+
+/* encabezado */
+
+/* se queda arriba al bajar; en celular solo las secciones, el logotipo sale por el borde */
+.encabezado {
+  position: sticky;
+  top: calc(-1 * var(--e6));
+  z-index: 3;
+  align-items: center;
+  row-gap: var(--e1);
+  padding-block: var(--e2) var(--e1);
+  background: var(--cielo);
+}
+.marca { grid-column: 1 / -1; justify-self: start; }
+.marca svg { inline-size: auto; block-size: var(--e3); fill: currentColor; }
+.secciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--e1);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+.secciones a { padding-block: var(--e1); text-decoration: none; }
+.secciones a:hover { text-decoration: underline; }
+.secciones [aria-current] { text-decoration: underline var(--filete-doble); }
+.solo-ancho { display: none; }
+
+@media (min-width: 600px) {
+  .encabezado { top: 0; padding-block: var(--e1); }
+  .marca { grid-column: 1 / span 2; }
+  .marca svg { block-size: var(--e4); }
+  .secciones { grid-column: 3 / -1; justify-content: flex-end; column-gap: var(--e3); font-size: var(--t0); }
+  .solo-ancho { display: inline; }
+}
+
+/* portada */
+
+.portada {
+  /* tamaño del archivo de la foto y, de ese ancho, la parte que se ve; las cumbres de
+     .picos van en pixeles de ese mismo archivo */
+  --foto-ancho: 2880;
+  --foto-alto: 884;
+  --recorte-x: 1100;
+  --recorte-ancho: 1400;
+
+  --nombre-cuerpo: calc((100cqi - 2 * var(--margen)) / var(--nombre-tinta));
+  --nombre-alto: calc(var(--nombre-cuerpo) * var(--interlinea-cartel));
+  --cerro-alto: calc(100cqi * var(--foto-alto) / var(--recorte-ancho));
+  --paso: var(--e2);
+  --picos-alto: calc(3 * var(--paso));
+
+  /* lo que tiene que bajar el nombre para quedar entero detrás del cerro y de su suelo */
+  --recorrido: calc(var(--picos-alto) + var(--cerro-alto) + var(--nombre-alto));
+
+  /* renglones: quién soy, contacto, ficha (tablet), nombre, cerro, ficha (celular), suelo */
+  grid-template-rows: auto auto auto calc(var(--nombre-alto) + var(--e2)) auto auto auto;
+  padding-block-start: var(--e1);
+  overflow: clip;
+}
+.portada > * { grid-column: 1 / -1; }
+
+.quien { grid-row: 1; display: grid; row-gap: var(--e1); align-content: start; }
+.frase { font-size: var(--t1); font-weight: 500; line-height: var(--interlinea-corta); }
+
+.directo { grid-row: 2; display: flex; flex-wrap: wrap; column-gap: var(--e3); font-weight: 700; }
+.directo a { padding-block: var(--e1); }
+
+.nombre {
+  grid-row: 4 / 8;
+  align-self: start;
+  position: relative;
+  margin-block-start: var(--e2);
+  text-indent: calc(-1em * var(--nombre-sangria));
+  font-size: var(--nombre-cuerpo);
+  line-height: var(--interlinea-cartel);
+  white-space: nowrap;
+  isolation: isolate;
+  overflow-anchor: none; /* si no, al recargar a media portada el navegador regresa la página */
+}
+
+.nombre h1 { font: inherit; }
+
+/* El sol, o la luna, en el lugar de la "o". Se mide en em de Archivo, así que sitio.js no lo
+   muestra hasta que llega la fuente. */
+.hora {
+  --disco: 0.57em;
+  position: absolute;
+  top: calc(var(--o-y) - var(--disco) / 2);
+  left: calc(var(--o-x) - var(--disco) / 2);
+  border-radius: 50%;
+}
+.hora svg {
+  width: var(--disco);
+  border-radius: 50%;
+  fill: currentColor;
+}
+.hora { -webkit-tap-highlight-color: transparent; }
+.sombra { fill: var(--cielo); opacity: 0.3; }
+@media screen {
+  .nombre:has(.hora:not([hidden])) .letra-o { padding-inline: var(--o-aire); color: transparent; }
+}
+
+/* La luz cae del sol al cerro, por detrás de las letras. Al amanecer espera a que el cielo
+   termine de aclararse. */
+.rayos {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--o-y) - 0.5em);
+  left: calc(var(--o-x) - 0.5em);
+  width: 1em;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--blanco);
+}
+.rayos path { animation: alumbrar 0.5s 1.2s ease-in backwards; }
+@keyframes alumbrar { from { scale: 0; } }
+.rayos:has(+ [hidden]),
+[data-hora="noche"] .rayos { display: none; } /* al anochecer se apagan antes que nada */
+
+/* Las estrellas van en el cielo de la foto: la caja mide lo que el archivo completo, se recorre lo
+   que la foto está recortada y empieza debajo del nombre. Están detrás del cerro, que las tapa
+   donde lo hay y al subir. */
+.estrellas {
+  --archivo: calc(100cqi / var(--recorte-ancho)); /* un pixel de la foto */
+  --u: calc(1.3px + 0.03cqi);
+  display: var(--estrellas, none);
+  position: absolute;
+  top: calc(var(--interlinea-cartel) * 1em + var(--e1));
+  left: calc(-1 * var(--margen) - var(--recorte-x) * var(--archivo));
+  z-index: -1;
+  width: calc(var(--foto-ancho) * var(--archivo));
+  height: calc(var(--picos-alto) + var(--cerro-alto) - var(--e1));
+  pointer-events: none;
+}
+/* Cada estrella es un rombo del tamaño de su brillo, con su centro en (--x, --y); --r va del
+   centro a una esquina. Solo Rigel lleva además las agujas de una foto del cielo: dos rayas de
+   1 px, mucho más largas que el rombo y la vertical el doble que la horizontal. */
+.estrellas i {
+  --alto: var(--aguja-alto, var(--r));
+  --ancho: var(--aguja-ancho, var(--r));
+  position: absolute;
+  left: calc(var(--x) * var(--archivo) - var(--ancho));
+  bottom: calc((var(--foto-alto) - var(--y)) * var(--archivo) - var(--alto));
+  width: calc(2 * var(--ancho));
+  height: calc(2 * var(--alto));
+}
+.estrellas i::before {
+  position: absolute;
+  inset: calc(50% - var(--r));
+  content: "";
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: currentColor;
+}
+.mag0 {
+  --r: calc(3.2 * var(--u));
+  --aguja-alto: calc(4.5 * var(--r));
+  --aguja-ancho: calc(2.2 * var(--r));
+  background:
+    linear-gradient(currentColor 0 0) center / 1px 100% no-repeat,
+    linear-gradient(currentColor 0 0) center / 100% 1px no-repeat;
+}
+.mag2 { --r: calc(2.5 * var(--u)); }
+.mag3 { --r: calc(2.1 * var(--u)); }
+.mag4 { --r: calc(1.8 * var(--u)); }
+.mag5 { --r: calc(1.6 * var(--u)); }
+.mag6 { --r: calc(1.4 * var(--u)); }
+/* por herencia, y no con [data-hora] .estrellas: la copia de la otra hora va dentro de la página */
+[data-hora="noche"] { --estrellas: block; }
+[data-hora="dia"] { --estrellas: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-hora]) { --estrellas: block; }
+}
+/* en celular la foto se recorta a la silla, y ahí el cielo es de otra hora, las 20:46 */
+.de-escritorio { display: none; }
+@media (min-width: 600px) {
+  .de-escritorio { display: block; }
+  .de-celular { display: none; }
+}
+
+/* El aro se abre dentro del disco: por fuera chocaría con las letras vecinas. */
+.aro {
+  visibility: hidden;
+  fill: none;
+  stroke: var(--cielo);
+  stroke-width: 11;
+}
+/* La pista de que se oprime: cada 9 s, dos destellos de 0.3 s, hasta que se use en esta visita. */
+.hora:not(.usada) .aro { animation: parpadear 9s step-end 3s infinite; }
+@keyframes parpadear {
+  0%, 6.1% { visibility: visible; }
+  3.3%, 9.4% { visibility: hidden; }
+}
+.hora[aria-busy="true"] .aro,
+.hora:focus-visible .aro { visibility: visible; animation: none; }
+@media (hover: hover) {
+  .hora:hover .aro { visibility: visible; animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rayos path { animation: none; }
+  .hora:not(.usada) .aro { visibility: visible; animation: none; }
+}
+.hora:focus-visible { outline: none; }
+.hora:focus-visible svg { outline: var(--filete-doble) solid; outline-offset: 2px; }
+
+.cerro {
+  grid-row: 5;
+  position: relative;
+  z-index: 1;
+  margin: var(--picos-alto) calc(-1 * var(--margen)) 0;
+  background: linear-gradient(var(--monte) 0 0) bottom / 100% 2px no-repeat; /* sin rendija con el suelo mientras anochece */
+  overflow-x: clip;
+}
+.cerro img { inline-size: 100%; }
+
+/* Cada nombre cuelga de un asta que baja hasta su cumbre. --renglon lo sube para que los
+   tres picos que están pegados no se encimen. */
+.picos li {
+  position: absolute;
+  inset-inline-start: calc((var(--cima-x) - var(--recorte-x)) / var(--recorte-ancho) * 100%);
+  inset-block-start: calc(-1 * var(--renglon) * var(--paso));
+  inset-block-end: calc(100% - var(--cima-y) / var(--foto-alto) * 100%);
+  padding-inline-start: min(var(--e1), 2.1cqi); /* a 320, La Virgen cabe apenas */
+  border-inline-start: var(--filete) solid currentColor;
+  white-space: nowrap;
+}
+.picos small { font: inherit; font-weight: 400; }
+
+.monte { position: relative; }
+
+/* Al bajar, el sol se ve a través del cielo de la foto y ahí se tiene que poder oprimir; detrás
+   del cerro, no. La silueta solo hace falta donde pasa el sol. */
+.cerro { pointer-events: none; }
+.monte::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: auto;
+  clip-path: polygon(47% 13%, 50% 11%, 51% 20%, 55% 22%, 57% 21%, 59% 15%, 59% 100%, 47% 100%);
+}
+@media (min-width: 600px) {
+  .monte::after {
+    clip-path: polygon(48% 21%, 50% 25%, 52% 26.6%, 55% 24.4%, 58% 20%,
+      58% 100%, 48% 100%);
+  }
+}
+
+@media (scripting: enabled) {
+  .captura-marco { cursor: pointer; }
+}
+
+[data-hora="dia"] .de-noche,
+[data-hora="noche"] .de-dia { display: none; }
+
+/* Una tira de ocho cuadros con lo que falta por encender en la ciudad, de más a menos. Tapa
+   los 272 pixeles de abajo de la foto. */
+.ciudad-apagada {
+  --cuadros: 8;
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  height: calc(272 / 884 * 100%);
+  overflow: clip;
+}
+.ciudad-apagada img { position: absolute; width: 100%; height: calc(var(--cuadros) * 100%); }
+.se-enciende img { animation: encender 1.2s steps(var(--cuadros), jump-none) both; }
+@keyframes encender { to { translate: 0 -87.5%; } }
+
+.suelo {
+  grid-row: 7;
+  position: relative;
+  z-index: 1;
+  row-gap: var(--e3);
+  align-content: start;
+  min-block-size: var(--nombre-alto);
+  margin-inline: calc(-1 * var(--margen));
+  padding-block: var(--e4) var(--e8);
+  background: var(--monte);
+  color: var(--sobre-monte);
+}
+.suelo > * { grid-column: 1 / -1; }
+
+.ficha > div { padding-block: var(--e1); border-block-start: var(--filete) solid currentColor; }
+.ficha > div:last-child { border-block-end: var(--filete) solid currentColor; }
+
+@media (max-width: 599px) {
+  .portada > .ficha {
+    grid-row: 6;
+    position: relative;
+    z-index: 1;
+    margin-inline: calc(-1 * var(--margen));
+    padding: var(--e3) var(--margen) 0;
+    background: var(--monte);
+    color: var(--sobre-monte);
+  }
+}
+
+@media (min-width: 600px) {
+  .portada {
+    --recorte-x: 0;
+    --recorte-ancho: var(--foto-ancho);
+  }
+  .frase { font-size: var(--t2); }
+  .portada > .ficha { grid-row: 3; }
+
+  .ficha { display: grid; grid-template-columns: subgrid; }
+  .ficha > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+  .ficha dt { grid-column: span 2; }
+  .ficha dd { grid-column: 3 / -1; }
+}
+
+@media (min-width: 1000px) {
+  .quien { grid-area: 1 / 1 / 3 / span 5; }
+  .portada > .ficha { grid-area: 1 / 6 / auto / -1; align-self: start; }
+  .directo { grid-area: 2 / 8 / auto / -1; }
+  .suelo .entrada { grid-column: 1 / span 7; }
+  .suelo-aparte { grid-column: 9 / -1; }
+  .ficha-doble > div { grid-column: span 6; }
+  .ficha-doble > div:nth-last-child(2) { border-block-end: var(--filete) solid currentColor; }
+}
+
+/* El nombre se queda quieto mientras el cerro sube y lo tapa. Solo si el lector no pidió
+   reducir el movimiento; si lo pidió, la portada es una página normal.
+   Sin línea de tiempo de desplazamiento lo hace sticky, con la altura que le pone sitio.js; si
+   el script no llega, el nombre sube hasta el menú y ahí espera al cerro. Como su caja de
+   rejilla abarca del renglón del nombre al del suelo, se suelta cuando el suelo ya lo cubrió. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .nombre {
+      animation: nombre-tras-el-cerro linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--recorrido);
+    }
+  }
+  @supports not (animation-timeline: scroll()) {
+    .nombre { position: sticky; top: calc(var(--barra) + var(--e1)); }
+  }
+}
+
+@keyframes nombre-tras-el-cerro {
+  to { translate: 0 var(--recorrido); }
+}
+
+/* El anochecer. El cerro se ve desde el poniente, así que la noche se levanta detrás de él:
+   la hora anterior (.antes) se borra de abajo arriba, en franjas. Al anochecer se oscurece
+   primero el cerro y al amanecer se aclara primero el cielo. */
+@property --altura { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+[data-cambio] main > section {
+  position: relative;
+  isolation: isolate;
+}
+[data-cambio] .antes {
+  --franja: 11%;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  grid-area: auto;
+  mask: linear-gradient(
+    to top,
+    transparent var(--altura),
+    rgb(0 0 0 / 0.3) 0 calc(var(--altura) + var(--franja)),
+    rgb(0 0 0 / 0.6) 0 calc(var(--altura) + 2 * var(--franja)),
+    rgb(0 0 0 / 0.85) 0 calc(var(--altura) + 3 * var(--franja)),
+    #000 0
+  ) no-repeat;
+  animation: subir 1.2s ease-in-out both;
+}
+[data-cambio="noche"] .antes,
+[data-cambio="dia"] .monte .antes { animation-delay: 0.3s; }
+[data-cambio="noche"] .monte .antes { animation-delay: 0s; }
+
+/* el cerro lleva su propio ritmo: sale de entre lo demás y se pone encima de la copia */
+[data-cambio] .cerro { z-index: auto; }
+[data-cambio] .monte { z-index: 3; }
+[data-cambio] .monte .antes { --franja: 5%; }
+.antes .monte { visibility: hidden; }
+
+/* el cielo es de <html> y la letra se hereda de <body>: la copia los trae de su hora */
+.antes { background: var(--cielo); color: var(--tinta); }
+.monte .antes { background: none; }
+
+.antes[data-hora="dia"] .de-dia,
+.antes[data-hora="noche"] .de-noche { display: block; }
+
+@keyframes subir { from { --altura: -33%; } to { --altura: 100%; } }
+
+/* El sol y la luna salen de atrás del cerro; el que se va se borra con su copia. */
+[data-cambio] .hora { animation: salir 0.8s 0.7s ease-out both; }
+[data-cambio] .antes .hora { animation: none; }
+
+@keyframes salir { from { translate: 0 42vw; } }
+@media (min-width: 600px) {
+  @keyframes salir { from { translate: 0 20vw; } }
+}
+
+.banda { row-gap: var(--e4); padding-block: var(--e8) var(--e12); }
+.banda > * { grid-column: 1 / -1; }
+.banda-tinta { background: var(--monte); color: var(--sobre-monte); }
+.titulo-mayor { font-size: var(--t5); }
+.titulo-menor { font-size: var(--t3); }
+
+@media (min-width: 600px) {
+  .titulo-mayor { font-size: var(--t6); }
+}
+
+@media (min-width: 1000px) {
+  .banda { padding-block: var(--e12); }
+  .banda > .entrada { grid-column: 1 / span 7; }
+  .titulo-mayor { font-size: var(--t7); }
+  .titulo-menor { font-size: var(--t4); }
+}
+
+.banda-seguida { padding-block-start: 0; }
+
+/* experiencia */
+
+.vista {
+  position: sticky;
+  top: calc(var(--barra) - var(--filete)); /* se mete debajo del menú, sin rendija */
+  z-index: 2;
+  display: flex;
+  gap: var(--e1);
+  margin-inline: calc(-1 * var(--margen));
+  padding: var(--e1) var(--margen);
+  border-block-end: var(--filete) solid;
+  background: var(--cielo);
+}
+.vista label { cursor: pointer; }
+.vista :checked + span { background: var(--tinta); color: var(--sobre-tinta); }
+.vista :focus-visible + span { outline: var(--filete-doble) solid var(--tinta); outline-offset: 3px; }
+
+#experiencia { overflow-anchor: none; } /* del lugar se encarga sitio.js */
+#experiencia:has(#vista-resolvi:checked) .col-hecho,
+#experiencia:has(#vista-hecho:checked) .col-resolvi { display: none; }
+
+.puesto { display: grid; grid-template-columns: subgrid; row-gap: var(--e3); }
+.puesto > * { grid-column: 1 / -1; }
+.puesto + .puesto { margin-block-start: var(--e4); }
+
+.empresa {
+  row-gap: var(--e1);
+  align-items: center;
+  margin-inline: calc(-1 * var(--margen));
+  padding-block: var(--e3);
+  background: var(--monte);
+  color: var(--sobre-monte);
+}
+.empresa > * { grid-column: 1 / -1; }
+.empresa-logo { margin-block-end: var(--e1); }
+.empresa-logo a { display: block; inline-size: fit-content; }
+.empresa-logo img { inline-size: auto; block-size: var(--e4); }
+.empresa-logo-alto img { block-size: var(--e6); }
+.empresa-periodo .etiqueta { display: block; }
+
+/* Las tablas se acomodan en la retícula con grid. Con eso algunos lectores de pantalla
+   dejan de tratarlas como tablas; por eso el HTML repite los roles. */
+.sistemas,
+.sistemas tbody,
+.sistemas tr { display: grid; grid-template-columns: subgrid; }
+.sistemas > *,
+.sistemas tr { grid-column: 1 / -1; }
+.sistemas tr > * { grid-column: 1 / -1; }
+.sistemas tr {
+  row-gap: var(--e1);
+  padding-block: var(--e3);
+  border-block-start: var(--filete) solid;
+}
+.sistemas tbody th { font-size: var(--t1); font-weight: 800; line-height: var(--interlinea-corta); }
+.sistemas tbody tr:last-child { border-block-end: var(--filete) solid; }
+
+@media (min-width: 600px) {
+  .empresa-logo { grid-column: 1 / span 3; margin-block-end: 0; }
+  .empresa-puesto, .empresa-periodo { grid-column: 4 / -1; }
+  .sistemas tbody th { grid-column: 1 / span 3; }
+  .sistemas tbody td { grid-column: 4 / -1; }
+}
+
+@media (min-width: 1000px) {
+  .empresa-logo { grid-column: 1 / span 4; }
+  .empresa-puesto { grid-column: 5 / span 5; }
+  .empresa-periodo { grid-column: 10 / -1; }
+  .puesto > .entrada { grid-column: 5 / -1; }
+  .sistemas tbody th { grid-column: 1 / span 4; font-size: var(--t2); }
+  .sistemas tbody td { grid-column: 5 / -2; font-size: var(--t1); }
+  .puesto-aparte { grid-column: 5 / -2; }
+}
+
+/* proyectos personales */
+
+.proyecto { display: grid; grid-template-columns: subgrid; row-gap: var(--e4); }
+.proyecto > * { grid-column: 1 / -1; }
+.proyecto-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: flex-end;
+}
+.captura figcaption { margin-top: 1rem; font-size: var(--t-1); }
+.texto p + p { margin-top: 1rem; }
+
+/* La captura va siempre a su tamaño. Donde no cabe entera se ve solo la columna de texto
+   y, si aun así sobra, se recorre de lado. --columna-x y --columna-ancho, en el HTML junto
+   a la imagen, dicen dónde empieza esa columna y cuánto mide, en pixeles de la captura;
+   si se cambia la captura, se vuelven a medir. */
+@media (max-width: 999px) {
+  .captura-marco { overflow-x: auto; }
+  .captura-columna { width: calc(var(--columna-ancho) * 1px); overflow: clip; }
+  .captura img { max-width: none; margin-left: calc(var(--columna-x) * -1px); }
+}
+
+/* de noche la franja es casi tan negra como la terminal, por eso el filete */
+.captura-marco {
+  width: fit-content;
+  max-width: 100%;
+  outline: 1px solid light-dark(transparent, currentColor);
+  outline-offset: -1px;
+}
+.captura-marco:focus-visible { outline: 2px solid; outline-offset: 3px; }
+
+.paginas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.paginas output { margin-left: 0.5rem; }
+/* solo donde es cierto: con cursor, y con la captura completa a lo ancho */
+.con-teclas { display: none; margin-left: 0.5rem; font-size: var(--t-1); }
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .con-teclas { display: block; }
+}
+
+/* el texto va junto a la captura si le quedan 20rem; si no, baja y se parte en dos columnas */
+@media (min-width: 1000px) {
+  .proyecto { display: flex; flex-wrap: wrap; align-items: start; gap: var(--e4) var(--canal); }
+  .proyecto-cabeza { flex: 0 0 100%; }
+  .captura { flex: none; }
+  .captura figcaption { contain: inline-size; } /* que un pie largo no ensanche la figura */
+  .texto {
+    flex: 1 1 20rem;
+    columns: 2 18rem;
+    column-gap: var(--canal);
+  }
+  .texto p { break-inside: avoid; }
+}
+
+/* habilidades y certificaciones */
+
+.estelares { font-size: var(--t3); }
+
+.constancias { display: grid; grid-template-columns: subgrid; row-gap: var(--e3); }
+.constancias li { grid-column: 1 / -1; display: grid; row-gap: var(--e1); align-content: start; }
+.constancias h3 { font-size: var(--t1); font-weight: 800; line-height: var(--interlinea-corta); }
+.anteriores { font-size: var(--t-1); }
+
+@media (min-width: 600px) {
+  .estelares { font-size: var(--t4); }
+  .constancias li { grid-column: span 4; }
+}
+
+@media (min-width: 1000px) {
+  .estelares { font-size: var(--t5); }
+  .certificaciones > h2 { grid-column: 1 / span 4; }
+  .constancias,
+  .anteriores { grid-column: 5 / -1; }
+}
+
+/* contacto y pie */
+
+.contacto { padding-bottom: 0; overflow-x: clip; }
+.correo {
+  font-size: calc((100cqi - 2 * var(--margen)) / var(--correo-tinta));
+  text-indent: calc(-1em * var(--correo-sangria));
+  white-space: nowrap;
+  text-decoration: none;
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid;
+}
+.correo:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.pie { row-gap: var(--e3); align-items: start; padding-block: 2rem 3rem; }
+.pie > * { grid-column: 1 / -1; }
+.pie-credito { font-size: var(--t-1); }
+.perfiles { display: flex; gap: 0.5rem; margin-left: -0.5rem; }
+.perfiles a {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+.perfiles svg { width: 2rem; fill: currentColor; }
+
+@media (min-width: 600px) {
+  .pie-firma { grid-column: 1 / span 4; }
+  .perfiles { grid-column: 5 / -1; }
+}
+@media (min-width: 1000px) {
+  .pie-firma { grid-column: 1 / span 3; }
+  .perfiles { grid-column: 4 / span 3; }
+  .pie-credito { grid-column: 7 / -1; }
+}
+
+/* En papel va siempre la edición de día. La foto que ya escogió <picture> no cambia al
+   imprimir, así que la de noche se aclara: 4.3 lleva #000428 a #0012ac. */
+@media print {
+  :root:root { color-scheme: light; }
+  [data-hora="noche"] .cerro-foto img { filter: brightness(4.3); }
+  .antes, .ciudad-apagada, .hora, .rayos, .estrellas, .paginas { display: none; }
+  .ficha > div { break-inside: avoid; }
+}
